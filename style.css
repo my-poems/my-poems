@@ -1,0 +1,266 @@
+:root {
+  --bg: #faf6f0;
+  --bg-glow-1: #fbf7f0;
+  --bg-glow-2: #f5efe4;
+  --bg-glow-3: #f8f4ec;
+  --text: #5a5248;
+  --text-strong: #4f483f;
+  --text-muted: #8a8078;
+  --word: rgba(120, 110, 95, 0.55);
+
+  --glass-full: rgba(255, 255, 255, 0.28);
+  --glass-card: rgba(255, 253, 248, 0.3);
+  --glass-side: rgba(255, 253, 248, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.7);
+  --glass-shadow: rgba(120, 110, 100, 0.1);
+
+  --btn-bg: rgba(255, 253, 248, 0.55);
+  --btn-bg-hover: rgba(255, 253, 248, 0.85);
+  --btn-bg-active: rgba(255, 253, 248, 0.95);
+  --btn-border: rgba(160, 150, 135, 0.25);
+  --btn-border-active: rgba(120, 110, 100, 0.4);
+
+  --overlay: rgba(90, 82, 72, 0.25);
+  --sidebar-w: 300px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1a1816;
+    --bg-glow-1: #221f1c;
+    --bg-glow-2: #1e1b19;
+    --bg-glow-3: #201d1a;
+    --text: #d8d0c4;
+    --text-strong: #e6dfd4;
+    --text-muted: #8a8078;
+    --word: rgba(216, 208, 196, 0.35);
+
+    --glass-full: rgba(30, 28, 26, 0.45);
+    --glass-card: rgba(40, 37, 34, 0.55);
+    --glass-side: rgba(36, 33, 31, 0.65);
+    --glass-border: rgba(216, 208, 196, 0.12);
+    --glass-shadow: rgba(0, 0, 0, 0.4);
+
+    --btn-bg: rgba(50, 46, 42, 0.5);
+    --btn-bg-hover: rgba(60, 55, 50, 0.7);
+    --btn-bg-active: rgba(70, 64, 58, 0.85);
+    --btn-border: rgba(216, 208, 196, 0.15);
+    --btn-border-active: rgba(216, 208, 196, 0.3);
+
+    --overlay: rgba(0, 0, 0, 0.5);
+  }
+}
+
+* { box-sizing: border-box; margin: 0; }
+body {
+  min-height: 100vh;
+  font: 17px/1.7 Georgia, serif;
+  color: var(--text);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  transition: background .3s, color .3s;
+}
+
+.bg {
+  position: fixed;
+  inset: -60px;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 25% 30%, var(--bg-glow-1) 0%, transparent 55%),
+    radial-gradient(circle at 75% 25%, var(--bg-glow-2) 0%, transparent 55%),
+    radial-gradient(circle at 55% 80%, var(--bg-glow-3) 0%, transparent 60%),
+    var(--bg);
+  filter: blur(10px);
+  animation: drift 28s ease-in-out infinite alternate;
+}
+@keyframes drift { to { transform: translate(30px, -20px) scale(1.05); } }
+
+.wordrain {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.wordrain span {
+  position: absolute;
+  color: var(--word);
+  font-family: Georgia, serif;
+  font-size: var(--size);
+  white-space: nowrap;
+  animation: fade var(--dur) ease-in-out forwards;
+}
+@keyframes fade {
+  0%   { opacity: 0; transform: translateY(10px) scale(.9); }
+  30%  { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-60px) scale(1.05); }
+}
+
+.glass-full {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  background: var(--glass-full);
+  backdrop-filter: blur(3px) saturate(1.05);
+  -webkit-backdrop-filter: blur(3px) saturate(1.05);
+  pointer-events: none;
+  transition: background .3s;
+}
+
+.glass-card {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  max-width: 720px;
+  width: 92%;
+  margin: 76px auto 48px;
+  padding: 36px;
+  background: var(--glass-card);
+  backdrop-filter: blur(10px) saturate(1.05);
+  -webkit-backdrop-filter: blur(10px) saturate(1.05);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  box-shadow: 0 10px 40px var(--glass-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  transition: background .3s, border-color .3s, box-shadow .3s;
+}
+
+main { white-space: pre-wrap; min-height: 220px; color: var(--text-strong); }
+main h1 { font-size: 1.8rem; letter-spacing: 1px; font-weight: normal; color: var(--text); margin-bottom: 12px; }
+
+footer {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  padding: 20px;
+  font-size: .8rem;
+  color: var(--text-muted);
+  margin-top: 0vh;
+}
+
+@media (max-width: 768px) {
+  footer {
+    margin-top: 15vh;
+  }
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: min(var(--sidebar-w), 85vw);
+  z-index: 10;
+  padding: 24px 18px;
+  background: var(--glass-side);
+  backdrop-filter: blur(24px) saturate(1.05);
+  -webkit-backdrop-filter: blur(24px) saturate(1.05);
+  border-right: 1px solid var(--glass-border);
+  box-shadow: 4px 0 30px var(--glass-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  overflow-y: auto;
+  transform: translateX(-100%);
+  transition: transform .3s ease, background .3s, border-color .3s;
+}
+body.nav-open .sidebar { transform: translateX(0); }
+
+.sidebar-head {
+  display: flex;
+  justify-content: flex-end;
+}
+.sidebar-head h1 {
+  font-size: 1.3rem;
+  letter-spacing: 1px;
+  font-weight: normal;
+  color: var(--text);
+}
+
+.nav-title {
+  font-size: .75rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-muted);
+  padding: 4px 8px 0;
+}
+
+.nav-main,
+.nav-poems {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sidebar button {
+  padding: 8px 12px;
+  font: inherit;
+  font-size: .92rem;
+  text-align: left;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background .2s, border-color .2s;
+}
+.sidebar button:hover { background: var(--btn-bg-hover); }
+.sidebar button.active {
+  background: var(--btn-bg-active);
+  border-color: var(--btn-border-active);
+}
+
+.close {
+  padding: 4px 10px !important;
+  font-size: 1rem !important;
+  line-height: 1;
+}
+
+.burger {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 11;
+  width: 44px;
+  height: 44px;
+  font-size: 1.2rem;
+  color: var(--text);
+  background: var(--glass-side);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px var(--glass-shadow);
+  transition: background .3s, border-color .3s;
+}
+.burger:hover { background: var(--btn-bg-hover); }
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  background: var(--overlay);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+body.nav-open .overlay { opacity: 1; pointer-events: auto; }
+
+@media (max-width: 600px) {
+  .glass-card {
+    width: 94%;
+    padding: 28px 22px;
+    margin: 76px auto 32px;
+  }
+  main h1 { font-size: 1.5rem; }
+}
